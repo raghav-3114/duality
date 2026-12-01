@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://duovoyage-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/socket.io/",
+      "destination": "https://duovoyage-api.onrender.com/socket.io/"
+    },
+    {
+      "source": "/socket.io",
+      "destination": "https://duovoyage-api.onrender.com/socket.io/"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

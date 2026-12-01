@@ -68,6 +68,8 @@ The Node test suite covers the fairness calculation, sorting, hard constraints, 
 
 The local JSON store is intended for a single server process. For deployments needing multiple live instances, use MongoDB plus a shared Socket.IO adapter and configure the load balancer for Engine.IO sessions. The supplied server runs as one live instance.
 
+The DouVoyage Vercel project uses `vercel.json` to forward API and Socket.IO requests to `duovoyage-api.onrender.com` and serve React Router pages on direct visits. That Render service defaults to `https://duovoyage.vercel.app` as its public origin. Set `APP_URL` explicitly when using a different domain. Create MongoDB Atlas on the MongoDB website, add the Render service's outbound IP ranges to the Atlas access list, and set `MONGODB_URI` in the Render service's environment. [Render's MongoDB Atlas setup](https://render.com/docs/connect-to-mongodb-atlas)
+
 ## Project structure
 
 | Path | Contents |

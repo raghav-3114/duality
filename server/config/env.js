@@ -14,7 +14,11 @@ const httpsOrigin = value => {
 
 export function getConfig(overrides = {}) {
   const production = process.env.NODE_ENV === 'production'
-  const appUrl = read('APP_URL', 'http://localhost:5173').replace(/\/$/, '')
+  // Render provides this URL to the named service at runtime.
+  const defaultAppUrl = read('RENDER_EXTERNAL_URL') === 'https://duovoyage-api.onrender.com'
+    ? 'https://duovoyage.vercel.app'
+    : 'http://localhost:5173'
+  const appUrl = read('APP_URL', defaultAppUrl).replace(/\/$/, '')
   return {
     port: Number(read('PORT', '3001')),
     production,
